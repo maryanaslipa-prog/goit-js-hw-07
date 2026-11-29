@@ -26,12 +26,14 @@ const images = [
 ];
 const gallery = document.querySelector('ul.gallery');
 
-for (let image of images) {
+const items = images.map(({ url, alt }) => {
   const li = document.createElement('li');
   const img = document.createElement('img');
-  li.appendChild(img);
+  img.src = url;
+  img.alt = alt;
 
-  img.src = image.url;
-  img.alt = image.alt;
-  gallery.append(li);
-}
+  li.append(img);
+  return li;
+});
+
+gallery.append(...items);

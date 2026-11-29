@@ -1,8 +1,7 @@
-const input = document.querySelector('input');
-const span = document.querySelector('span');
+const input = document.querySelector('#name-input');
+const span = document.querySelector('#name-output');
 
-input.addEventListener('input', event => {
-  event.target.value;
+input.addEventListener('input', () => {
   const cleanValue = input.value.trim();
   if (cleanValue.length !== 0) {
     span.textContent = cleanValue;
